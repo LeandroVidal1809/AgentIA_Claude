@@ -18,42 +18,35 @@ namespace FrontendAgent
             Console.Clear();
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-            // Línea superior
-            WriteColor("  ╔══════════════════════════════════════════════════════════╗", RacingBlue);
-            WriteColor("  ║                                                          ║", RacingBlue);
+            // ── Banner 118 columnas ───────────────────────────────────────
+            var top = "  ╔" + new string('═', 114) + "╗";
+            var empty = "  ║" + new string(' ', 114) + "║";
+            var bottom = "  ╚" + new string('═', 114) + "╝";
 
-            // Título principal en celeste
-            Console.Write("  ║");
-            WriteColor("   ██████╗  █████╗  ██████╗██╗███╗   ██╗ ██████╗          ", RacingBlue);
-            Console.WriteLine();
-            Console.Write("  ║");
-            WriteColor("   ██╔══██╗██╔══██╗██╔════╝██║████╗  ██║██╔════╝          ", RacingBlue);
-            Console.WriteLine();
-            Console.Write("  ║");
-            WriteColor("   ██████╔╝███████║██║     ██║██╔██╗ ██║██║  ███╗         ", RacingBlue);
-            Console.WriteLine();
-            Console.Write("  ║");
-            WriteColor("   ██╔══██╗██╔══██║██║     ██║██║╚██╗██║██║   ██║         ", RacingBlue);
-            Console.WriteLine();
-            Console.Write("  ║");
-            WriteColor("   ██║  ██║██║  ██║╚██████╗██║██║ ╚████║╚██████╔╝         ", RacingBlue);
-            Console.WriteLine();
-            Console.Write("  ║");
-            WriteColor("   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝╚═╝  ╚═══╝ ╚═════╝         ", RacingBlue);
-            Console.WriteLine();
+            WriteColor(top, RacingBlue); Console.WriteLine();
+            WriteColor(empty, RacingBlue); Console.WriteLine();
 
-            WriteColor("  ║                                                          ║", RacingBlue);
+            // Línea 1 — ASCII art RACING (fuente "Big")
+            WriteColorLine(@"  ║    ██████╗  █████╗  ██████╗██╗███╗  ██╗ ██████╗       ████████╗██╗ ██████╗██╗  ██╗███████╗████████╗              ║", RacingBlue);
+            WriteColorLine(@"  ║    ██╔══██╗██╔══██╗██╔════╝██║████╗ ██║██╔════╝          ██╔══╝██║██╔════╝██║ ██╔╝██╔════╝╚══██╔══╝              ║", RacingBlue);
+            WriteColorLine(@"  ║    ██████╔╝███████║██║     ██║██╔██╗██║██║  ███╗         ██║   ██║██║     █████╔╝ █████╗     ██║                 ║", RacingBlue);
+            WriteColorLine(@"  ║    ██╔══██╗██╔══██║██║     ██║██║╚████║██║   ██║         ██║   ██║██║     ██╔═██╗ ██╔══╝     ██║                 ║", RacingBlue);
+            WriteColorLine(@"  ║    ██║  ██║██║  ██║╚██████╗██║██║ ╚███║╚██████╔╝         ██║   ██║╚██████╗██║  ██╗███████╗   ██║                 ║", RacingBlue);
+            WriteColorLine(@"  ║    ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝╚═╝  ╚══╝ ╚═════╝          ╚═╝   ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝   ╚═╝                 ║", RacingBlue);
 
-            // Subtítulo
-            Console.Write("  ║");
-            Console.Write("          ");
-            WriteColor("✦  TICKET AGENT  ✦  AI  ✦                ", RacingBlue);
-            Console.Write("          ");
-            WriteColor("║", RacingBlue);
+            WriteColor(empty, RacingBlue); Console.WriteLine();
+
+            // Subtítulo centrado
+            var subtitle = "A G E N T E   I A   ·                                       ·   R A C I N G   C L U B   D E   A V E L L A N E D A";
+            var padding = (114 - subtitle.Length) / 2;
+            Console.Write("  ║" + new string(' ', padding));
+            WriteColor(subtitle, RacingBlue);
+            Console.Write(new string(' ', 114 - padding - subtitle.Length));
+            WriteColor("║", RacingBlue); Console.WriteLine();
+
+            WriteColor(empty, RacingBlue); Console.WriteLine();
+            WriteColor(bottom, RacingBlue); Console.WriteLine();
             Console.WriteLine();
-
-            WriteColor("  ║                                                          ║", RacingBlue);
-            WriteColor("  ╚══════════════════════════════════════════════════════════╝", RacingBlue);
 
             Console.WriteLine();
 
@@ -201,6 +194,13 @@ namespace FrontendAgent
         {
             Console.ForegroundColor = color;
             Console.Write(text);
+            Console.ResetColor();
+        }
+
+        private static void WriteColorLine(string text, ConsoleColor color)
+        {
+            Console.ForegroundColor = color;
+            Console.WriteLine(text);
             Console.ResetColor();
         }
 

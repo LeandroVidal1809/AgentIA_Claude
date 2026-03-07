@@ -2,7 +2,7 @@
   "profiles": {
     "FrontendAgent": {
       "commandName": "Project",
-      "environmentVariables": {
+      "environmentVariables": {    
         "REACT_PROJECT_PATH": "C:\\Users\\User\\source\\repos\\AgentIA_Claude_FrontEnd\\racing-dashboard"
       }
     }
